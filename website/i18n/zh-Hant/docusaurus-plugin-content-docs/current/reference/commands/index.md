@@ -39,7 +39,7 @@ skillshare 所有指令的完整參考。
 | **Skill 管理** | `new`, `check`, `update`, `upgrade`, `enable`, `disable` |
 | **MCP 連線** | `mcp` (`add`, `edit`, `import`, `list`, `remove`, `restore`), `sync mcp` |
 | **Plugin 管理** | `plugin` (`list`, `discover`, `add`, `import`, `unimport`, `inspect`, `sync`, `check`, `update`, `enable`, `disable`, `remove`) |
-| **Target 管理** | `target`, `project`, `diff` |
+| **Target 管理** | `target`, `project`, `role`, `diff` |
 | **Extras 管理** | `extras` (`init`, `list`, `remove`, `collect`) |
 | **同步操作** | `collect`, `backup`, `restore`, `trash`, `commit`, `push`, `pull` |
 | **安全與工具** | `analyze`, `audit`, `hub`, `log`, `doctor`, `tui`, `ui`, `completion`, `version` |
@@ -77,6 +77,7 @@ skillshare 所有指令的完整參考。
 |---------|-------------|
 | [target](./target.md) | 管理 targets |
 | [project](/docs/reference/commands/project) | 管理專案資料夾並同步其 skills 與 agents |
+| [role](/docs/reference/commands/role) | 將角色目錄中的命名角色套用到專案 |
 | [diff](./diff.md) | 顯示 source 與 targets 之間的差異 |
 
 ## Extras 管理

@@ -40,6 +40,22 @@
     "note": "Compare agent target contents"
   },
   {
+    "file": "cmd/skillshare/role_project.go",
+    "function": "removeLinksInto",
+    "callee": "os.ReadDir",
+    "root": "dir",
+    "reason": "extras",
+    "note": "Remove a previous role's extra links from an extras target folder"
+  },
+  {
+    "file": "internal/config/role.go",
+    "function": "ListRoles",
+    "callee": "os.ReadDir",
+    "root": "filepath.Join(root, RolesDirName)",
+    "reason": "config",
+    "note": "List role folders in a role catalog"
+  },
+  {
     "file": "internal/sync/file_diff.go",
     "function": "walkFiles",
     "callee": "filepath.Walk",

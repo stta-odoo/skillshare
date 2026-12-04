@@ -28,6 +28,7 @@ _skillshare() {
         'doctor:Check environment and diagnose issues'
         'target:Manage targets'
         'project:Manage project folders'
+        'role:Apply a named role from a role catalog'
         'updates:Control automatic version checks'
         'upgrade:Upgrade CLI and/or skillshare skill'
         'update:Update skills/agents or tracked repositories'
@@ -434,6 +435,20 @@ _skillshare() {
                         '-h[Show help]'
                     ;;
                 # End project command
+                # Role command
+                role)
+                    _arguments \
+                        '1:role command:(catalog list show apply clear)' \
+                        '2:role or catalog command: ' \
+                        '--keep-targets[apply: keep the project targets]' \
+                        '--no-sync[Change the config without syncing]' \
+                        '--dry-run[Preview changes]' \
+                        '-n[Preview changes]' \
+                        '--json[JSON output]' \
+                        '--help[Show help]' \
+                        '-h[Show help]'
+                    ;;
+                # End role command
                 target)
                     local -a target_subcmds
                     target_subcmds=(

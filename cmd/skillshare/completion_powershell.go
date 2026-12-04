@@ -30,6 +30,7 @@ $_skillshareCompleter = {
             @{ Name = 'doctor'; Desc = 'Check environment and diagnose issues' }
             @{ Name = 'target'; Desc = 'Manage targets' }
             @{ Name = 'project'; Desc = 'Manage project folders' }
+            @{ Name = 'role'; Desc = 'Apply a named role from a role catalog' }
             @{ Name = 'updates'; Desc = 'Control automatic version checks' }
             @{ Name = 'upgrade'; Desc = 'Upgrade CLI and/or skillshare skill' }
             @{ Name = 'update'; Desc = 'Update skills/agents or tracked repositories' }
@@ -261,6 +262,21 @@ $_skillshareCompleter = {
         }
         return
     }
+
+    # Role command
+    $commands['role'] = @(
+        @{ Name = 'catalog'; Desc = 'Register, remove or list catalogs' }
+        @{ Name = 'list'; Desc = 'List roles' }
+        @{ Name = 'show'; Desc = 'Show the project role' }
+        @{ Name = 'apply'; Desc = 'Apply or switch the project role' }
+        @{ Name = 'clear'; Desc = 'Remove the project role' }
+    )
+    $commands['role catalog'] = @(
+        @{ Name = 'add'; Desc = 'Register a catalog checkout' }
+        @{ Name = 'remove'; Desc = 'Forget a catalog' }
+        @{ Name = 'list'; Desc = 'List catalogs' }
+    )
+    $flags['role'] = '--keep-targets', '--no-sync', '--dry-run', '-n', '--json', '--help', '-h'
 
     # Project command
     $commands['project'] = @(

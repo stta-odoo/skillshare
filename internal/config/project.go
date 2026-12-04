@@ -291,6 +291,9 @@ func ProjectDir(projectRoot string) string {
 
 // ProjectConfig holds project-level config (<project-dir>/config.yaml).
 type ProjectConfig struct {
+	// Role is a "<catalog>/<role>" reference. Its sources apply where
+	// Sources leaves a field empty; see ResolveRole.
+	Role          string               `yaml:"role,omitempty"`
 	Plugins       yaml.Node            `yaml:"plugins,omitempty"`
 	Hooks         yaml.Node            `yaml:"hooks,omitempty"`
 	MCP           *MCPConfig           `yaml:"mcp,omitempty"`
@@ -310,12 +313,18 @@ type ProjectConfig struct {
 
 	// FollowSourceLinks is Config.FollowSourceLinks for the project's skills source.
 	FollowSourceLinks bool `yaml:"follow_source_links,omitempty"`
+
+	// role is Role resolved against this machine's catalogs during load.
+	role *ResolvedRole
 }
 
 // EffectiveSkillsSource returns the resolved skills source directory.
 func (c *ProjectConfig) EffectiveSkillsSource(projectRoot string) string {
 	if c.Sources.Skills != "" {
 		return resolveProjectSourcePath(projectRoot, c.Sources.Skills)
+	}
+	if c.role != nil && c.role.Skills != "" {
+		return c.role.Skills
 	}
 	return filepath.Join(projectdir.Resolve(projectRoot), "skills")
 }
@@ -325,6 +334,9 @@ func (c *ProjectConfig) EffectiveAgentsSource(projectRoot string) string {
 	if c.Sources.Agents != "" {
 		return resolveProjectSourcePath(projectRoot, c.Sources.Agents)
 	}
+	if c.role != nil && c.role.Agents != "" {
+		return c.role.Agents
+	}
 	return filepath.Join(projectdir.Resolve(projectRoot), "agents")
 }
 
@@ -332,6 +344,9 @@ func (c *ProjectConfig) EffectiveAgentsSource(projectRoot string) string {
 func (c *ProjectConfig) EffectiveExtrasSource(projectRoot string) string {
 	if c.Sources.Extras != "" {
 		return resolveProjectSourcePath(projectRoot, c.Sources.Extras)
+	}
+	if c.role != nil && c.role.Extras != "" {
+		return c.role.Extras
 	}
 	return filepath.Join(projectdir.Resolve(projectRoot), "extras")
 }
@@ -394,6 +409,25 @@ func ProjectConfigPath(projectRoot string) string {
 
 // LoadProject loads the project config from the given root.
 func LoadProject(projectRoot string) (*ProjectConfig, error) {
+	cfg, err := LoadProjectWithoutRole(projectRoot)
+	if err != nil || cfg.Role == "" {
+		return cfg, err
+	}
+	catalogs, err := LoadRoleCatalogs()
+	if err != nil {
+		return nil, err
+	}
+	role, err := ResolveRole(cfg.Role, catalogs)
+	if err != nil {
+		return nil, fmt.Errorf("project config: %w", err)
+	}
+	cfg.role = role
+	return cfg, nil
+}
+
+// LoadProjectWithoutRole loads the project config without resolving its role,
+// so its sources ignore the role. Use it only to inspect or change the role.
+func LoadProjectWithoutRole(projectRoot string) (*ProjectConfig, error) {
 	path := ProjectConfigPath(projectRoot)
 
 	data, err := os.ReadFile(path)

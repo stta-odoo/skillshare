@@ -27,6 +27,7 @@ def "nu-complete skillshare commands" [] {
         { value: "doctor", description: "Check environment and diagnose issues" }
         { value: "target", description: "Manage targets" }
         { value: "project", description: "Manage project folders" }
+        { value: "role", description: "Apply a named role from a role catalog" }
         { value: "updates", description: "Control automatic version checks" }
         { value: "upgrade", description: "Upgrade CLI and/or skillshare skill" }
         { value: "update", description: "Update skills/agents or tracked repositories" }
@@ -88,6 +89,20 @@ export extern "skillshare project" [
     --help(-h)
 ]
 # End project command
+
+# Role command
+def "nu-complete skillshare role" [] { [catalog list show apply clear] }
+
+export extern "skillshare role" [
+    subcommand?: string@"nu-complete skillshare role"
+    ...args: string
+    --keep-targets
+    --no-sync
+    --dry-run(-n)
+    --json
+    --help(-h)
+]
+# End role command
 
 def "nu-complete skillshare plugin" [] {
     [add discover import unimport list inspect sync check update enable disable remove]

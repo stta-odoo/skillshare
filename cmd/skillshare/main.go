@@ -41,6 +41,7 @@ var commands = map[string]func([]string) error{
 	"doctor":       cmdDoctor,
 	"target":       cmdTarget,
 	"project":      cmdProject,
+	"role":         cmdRole,
 	"upgrade":      cmdUpgrade,
 	"updates":      cmdUpdates,
 	"update":       cmdUpdate,
@@ -234,6 +235,7 @@ func printUsage() {
 		helpGroup{title: "Targets", rows: []helpRow{
 			{"target", "Add, remove and list Targets"},
 			{"project", "Manage shared and local project folders"},
+			{"role", "Apply a named role from a role catalog to a project"},
 			{"diff", "Compare the source with a Target"},
 		}},
 		helpGroup{title: "History", rows: []helpRow{

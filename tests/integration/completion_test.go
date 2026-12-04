@@ -525,6 +525,25 @@ func TestCompletion_LinkUnlink_AllShells(t *testing.T) {
 	}
 }
 
+func TestCompletion_Role_AllShells(t *testing.T) {
+	sb := testutil.NewSandbox(t)
+	defer sb.Cleanup()
+
+	for shell, want := range map[string][]string{
+		"bash":       {"extras role enable", `role_subcmds="catalog list show apply clear"`, "--keep-targets"},
+		"zsh":        {"'role:", "(catalog list show apply clear)", "'--keep-targets["},
+		"fish":       {"-a role ", "using_command role' -l keep-targets"},
+		"powershell": {"Name = 'role'", "$commands['role catalog']", "'--keep-targets'"},
+		"nushell":    {`export extern "skillshare role"`, "--keep-targets"},
+	} {
+		result := sb.RunCLI("completion", shell)
+		result.AssertSuccess(t)
+		for _, s := range want {
+			result.AssertOutputContains(t, s)
+		}
+	}
+}
+
 func TestCompletion_Move_AllShells(t *testing.T) {
 	sb := testutil.NewSandbox(t)
 	defer sb.Cleanup()
