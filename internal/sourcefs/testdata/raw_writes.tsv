@@ -32,6 +32,8 @@ cmd/skillshare/new.go	cmdNew	os.WriteFile	gitkeep	source-unmigrated
 cmd/skillshare/new.go	cmdNew	os.WriteFile	skillFile	source-unmigrated
 cmd/skillshare/restore_tui.go	(restoreTUIModel).startDelete	os.RemoveAll	tsDir	backup
 cmd/skillshare/restore_tui.go	(restoreTUIModel).startDelete	os.RemoveAll	version.Dir	backup
+cmd/skillshare/role_project.go	removeLinkTo	os.Remove	link	target
+cmd/skillshare/role_project.go	removeLinksInto	os.Remove	path	target
 cmd/skillshare/target.go	unlinkMergeMode	os.Remove	skillPath	target
 cmd/skillshare/target.go	unlinkSymlinkMode	os.Remove	targetPath	target
 cmd/skillshare/target_project.go	targetAddProject	os.MkdirAll	absPath	target
@@ -96,10 +98,10 @@ internal/config/migrate.go	migrateDir	os.MkdirAll	filepath.Dir(newPath)	source-r
 internal/config/migrate.go	migrateDir	os.Rename	oldPath, newPath	source-root
 internal/config/project.go	(*ProjectConfig).SaveIn	os.MkdirAll	dir	config
 internal/config/project.go	(*ProjectConfig).SaveIn	os.WriteFile	path	config
-internal/config/project.go	LoadProject	os.Chmod	f.Name()	config
-internal/config/project.go	LoadProject	os.CreateTemp	filepath.Dir(dest)	config
-internal/config/project.go	LoadProject	os.Remove	f.Name()	config
-internal/config/project.go	LoadProject	os.Rename	f.Name(), dest	config
+internal/config/project.go	LoadProjectWithoutRole	os.Chmod	f.Name()	config
+internal/config/project.go	LoadProjectWithoutRole	os.CreateTemp	filepath.Dir(dest)	config
+internal/config/project.go	LoadProjectWithoutRole	os.Remove	f.Name()	config
+internal/config/project.go	LoadProjectWithoutRole	os.Rename	f.Name(), dest	config
 internal/config/registry.go	(*Registry).Save	os.MkdirAll	dir	source-unmigrated
 internal/config/registry.go	(*Registry).Save	os.WriteFile	path	source-unmigrated
 internal/config/registry.go	MigrateRegistryToSource	os.Remove	oldPath	source-unmigrated

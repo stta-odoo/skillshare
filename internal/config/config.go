@@ -417,7 +417,10 @@ type Config struct {
 	TargetNaming string                  `yaml:"target_naming,omitempty"`
 	Targets      map[string]TargetConfig `yaml:"targets"`
 	// Projects are project folders synced from this config, keyed by root as written.
-	Projects       map[string]ManagedProject `yaml:"projects,omitempty"`
+	Projects map[string]ManagedProject `yaml:"projects,omitempty"`
+	// RoleCatalogs maps a catalog name to the root of its local checkout.
+	// Projects refer to a role as <catalog>/<role>; see ResolveRole.
+	RoleCatalogs   map[string]string `yaml:"role_catalogs,omitempty"`
 	projectOverlay *projectOverlay
 	Extras         []ExtraConfig       `yaml:"extras,omitempty"`
 	Ignore         []string            `yaml:"ignore,omitempty"`

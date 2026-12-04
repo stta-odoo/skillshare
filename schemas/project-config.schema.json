@@ -33,6 +33,11 @@
         }
       }
     },
+    "role": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9][A-Za-z0-9._-]*$",
+      "description": "Role applied with skillshare role apply, as <catalog>/<role>. The role's skills, agents and extras folders are used for any source not set under sources. The catalog is resolved through role_catalogs in the global config."
+    },
     "follow_source_links": {
       "type": "boolean",
       "description": "When true, a directory link (symlink or Windows junction) directly under the skills source is treated as a directory: its contents are discovered, synced, and updated under the link's name. Links nested deeper are not followed. A link whose directory is missing, that points to the source or a parent of it, or that overlaps a skills target is skipped with a warning.",

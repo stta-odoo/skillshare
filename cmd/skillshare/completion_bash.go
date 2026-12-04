@@ -14,7 +14,7 @@ _skillshare() {
         cword=$COMP_CWORD
     fi
 
-    local commands="init install uninstall link unlink move list search sync mcp hooks plugin status diff backup restore collect pull push commit doctor target project upgrade updates update check new trash analyze audit hub log ui tui extras enable disable completion version help"
+    local commands="init install uninstall link unlink move list search sync mcp hooks plugin status diff backup restore collect pull push commit doctor target project upgrade updates update check new trash analyze audit hub log ui tui extras role enable disable completion version help"
 
     local global_flags="--project -p --global -g"
 
@@ -106,6 +106,23 @@ _skillshare() {
         return
     fi
     # End project command
+
+    # Role command
+    if [[ "${cmd}" == role ]]; then
+        local role_subcmds="catalog list show apply clear"
+        local role_flags="--keep-targets --no-sync --dry-run -n --json --help -h"
+        if [[ ${cword} -eq 2 ]]; then
+            COMPREPLY=($(compgen -W "${role_subcmds} ${role_flags}" -- "${cur}"))
+        elif [[ ${cword} -eq 3 && "${words[2]}" == catalog ]]; then
+            COMPREPLY=($(compgen -W "add remove list" -- "${cur}"))
+        elif [[ "${words[2]}" == catalog && "${words[3]}" == add && ${cword} -eq 5 ]]; then
+            COMPREPLY=($(compgen -d -- "${cur}"))
+        elif [[ "${cur}" == -* ]]; then
+            COMPREPLY=($(compgen -W "${role_flags}" -- "${cur}"))
+        fi
+        return
+    fi
+    # End role command
 
     if [[ "${cmd}" == mcp && ( "${prev}" == --target || "${prev}" == --from ) ]]; then
         COMPREPLY=($(compgen -W "claude codex cursor vscode opencode kilocode grok antigravity amp claude-desktop cline copilot factory gemini goose hermes junie kiro lmstudio openclaw warp windsurf pi omp" -- "${cur}"))

@@ -42,7 +42,7 @@ Complete reference for all skillshare commands.
 | **MCP Connections** | `mcp` (`add`, `edit`, `import`, `list`, `remove`, `restore`), `sync mcp` |
 | **Hooks** | `hooks` (`list`, `add`, `edit`, `import`, `enable`, `disable`, `remove`, `sync`, `restore`) |
 | **Plugin Management** | `plugin` (`list`, `discover`, `add`, `import`, `unimport`, `inspect`, `sync`, `check`, `update`, `enable`, `disable`, `remove`) |
-| **Target Management** | `target`, `project`, `diff` |
+| **Target Management** | `target`, `project`, `role`, `diff` |
 | **Extras Management** | `extras` (`init`, `list`, `remove`, `collect`) |
 | **Sync Operations** | `collect`, `backup`, `restore`, `trash`, `commit`, `push`, `pull` |
 | **Security & Utilities** | `analyze`, `audit`, `hub`, `log`, `doctor`, `tui`, `ui`, `completion`, `version` |
@@ -81,6 +81,7 @@ Complete reference for all skillshare commands.
 |---------|-------------|
 | [target](./target.md) | Manage targets |
 | [project](/docs/reference/commands/project) | Manage project folders and sync their skills and agents |
+| [role](./role.md) | Apply a named role from a role catalog to a project |
 | [diff](./diff.md) | Show differences between source and targets |
 
 ## Extras Management

@@ -115,6 +115,13 @@ For project setup, use `init -p`, then `install -p` and `sync -p`. Rehydrate con
 remote dependencies with `install` without a source. For full flag details and agents,
 read [install.md](references/install.md) and [sync.md](references/sync.md).
 
+When a team keeps named roles in a catalog checkout (`roles/<role>/role.yaml`), register
+it once with `skillshare role catalog add <name> <path>`, then run `skillshare role apply
+<catalog>/<role>` in the project; it records `role:` (no machine path) plus the role's
+targets and extras in the project config, then syncs. `install -p` and `uninstall -p`
+then change the role folder in the catalog, which every project using the role shares.
+Preview a switch with `--dry-run`; `role show` prints the resolved sources.
+
 To use a local skills checkout in place, run `skillshare link <path> --enable`, then
 `sync`; `skillshare unlink <name>` moves only the link to trash and, in global mode,
 forgets its tracked-repository record and audit acceptances. A metadata warning means the link

@@ -39,7 +39,7 @@ skillshare のすべてのコマンドに関する完全なリファレンスで
 | **Skill 管理** | `new`, `check`, `update`, `upgrade`, `enable`, `disable` |
 | **MCP 接続** | `mcp`（`add`, `edit`, `import`, `list`, `remove`, `restore`）, `sync mcp` |
 | **Plugin 管理** | `plugin`（`list`, `discover`, `add`, `import`, `unimport`, `inspect`, `sync`, `check`, `update`, `enable`, `disable`, `remove`） |
-| **ターゲット管理** | `target`, `project`, `diff` |
+| **ターゲット管理** | `target`, `project`, `role`, `diff` |
 | **Extras 管理** | `extras`（`init`, `list`, `remove`, `collect`） |
 | **Sync 操作** | `collect`, `backup`, `restore`, `trash`, `commit`, `push`, `pull` |
 | **セキュリティ & ユーティリティ** | `analyze`, `audit`, `hub`, `log`, `doctor`, `tui`, `ui`, `completion`, `version` |
@@ -77,6 +77,7 @@ skillshare のすべてのコマンドに関する完全なリファレンスで
 |---------|-------------|
 | [target](./target.md) | ターゲットを管理 |
 | [project](/docs/reference/commands/project) | プロジェクトフォルダーと Skill・Agent の同期を管理 |
+| [role](/docs/reference/commands/role) | ロールカタログの名前付きロールをプロジェクトに適用 |
 | [diff](./diff.md) | ソースとターゲットの差分を表示 |
 
 ## Extras 管理

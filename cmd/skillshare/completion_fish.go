@@ -50,6 +50,16 @@ complete -c skillshare -n '__fish_skillshare_using_command project' -l help -s h
 complete -c skillshare -n '__fish_skillshare_using_command project' -l global -s g
 # End project command
 
+# Role command
+complete -c skillshare -n __fish_skillshare_no_subcommand -a role -d 'Apply a named role from a role catalog'
+complete -c skillshare -n '__fish_skillshare_using_command role' -a 'catalog list show apply clear'
+complete -c skillshare -n '__fish_skillshare_using_command role' -l keep-targets
+complete -c skillshare -n '__fish_skillshare_using_command role' -l no-sync
+complete -c skillshare -n '__fish_skillshare_using_command role' -l dry-run -s n
+complete -c skillshare -n '__fish_skillshare_using_command role' -l json
+complete -c skillshare -n '__fish_skillshare_using_command role' -l help -s h
+# End role command
+
 # Commands
 complete -c skillshare -n __fish_skillshare_no_subcommand -a updates -d 'Control automatic version checks'
 complete -c skillshare -n '__fish_skillshare_using_command updates' -a 'on off check'
